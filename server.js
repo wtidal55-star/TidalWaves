@@ -15,8 +15,23 @@ const authed = (pw) => {
   const a = Buffer.from(pw), b = Buffer.from(PASSWORD);
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 };
-const staff = (req, res, next) =>
-  authed(req.get('x-password')) ? next() : res.status(401).json({ error: 'Wrong password.' });
+// staff gate: 8 wrong passwords from one address locks it out for 15 minutes
+const LIMIT = 8, LOCK = 15 * 60 * 1000;
+const fails = new Map();
+setInterval(() => { for (const [k, v] of fails) if (Date.now() - v.first > LOCK) fails.delete(k); }, 60000).unref();
+const staff = (req, res, next) => {
+  const ip = req.ip, now = Date.now();
+  let f = fails.get(ip);
+  if (f && now - f.first > LOCK) { fails.delete(ip); f = null; }
+  const mins = f ? Math.ceil((f.first + LOCK - now) / 60000) : 0;
+  if (f && f.n >= LIMIT)
+    return res.status(429).json({ error: `Too many wrong passwords. Try again in ${mins} minute${mins === 1 ? '' : 's'}.` });
+  if (authed(req.get('x-password'))) { fails.delete(ip); return next(); }
+  f = f || { n: 0, first: now };
+  f.n++; fails.set(ip, f);
+  const left = LIMIT - f.n;
+  res.status(401).json({ error: left > 0 ? `Wrong password. ${left} ${left === 1 ? 'try' : 'tries'} left.` : 'Too many wrong passwords. Locked for 15 minutes.' });
+};
 
 // anonymous device id (cookie) used to allow one pending submission per person
 const deviceId = (req, res) => {
@@ -48,7 +63,21 @@ async function build({ link, html, title, author }) {
       return { error: 'Could not read the doc. Set sharing to "Anyone with the link can view".' };
     const raw = await r.text();
     docTitle = (/<title>([^<]*)<\/title>/i.exec(raw) || [])[1] || 'Untitled';
-    content = clean((/<body[^>]*>([\s\S]*)<\/body>/i.exec(raw) || [, raw])[1]);
+    // Google Docs marks bold/italic with CSS classes, so turn those into real tags first
+    const css = (/<style[^>]*>([\s\S]*?)<\/style>/i.exec(raw) || [, ''])[1];
+    const bold = [], ital = [];
+    for (const [, name, rules] of css.matchAll(/\.([\w-]+)\s*\{([^}]*)\}/g)) {
+      if (/font-weight:\s*(700|bold)/.test(rules)) bold.push(name);
+      if (/font-style:\s*italic/.test(rules)) ital.push(name);
+    }
+    const body = (/<body[^>]*>([\s\S]*)<\/body>/i.exec(raw) || [, raw])[1].replace(
+      /<span class="([^"]*)">([\s\S]*?)<\/span>/g, (all, c, inner) => {
+        const cs = c.split(/\s+/);
+        if (cs.some((x) => ital.includes(x))) inner = `<i>${inner}</i>`;
+        if (cs.some((x) => bold.includes(x))) inner = `<b>${inner}</b>`;
+        return inner;
+      });
+    content = clean(body);
   }
   const text = content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   if (!text) return { error: 'The article is empty.' };
