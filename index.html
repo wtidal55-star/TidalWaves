@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidal Waves · LMA School Paper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#04202c;--tide:#0b6f7a;--foam:#eaf7f4;--ink:#10262e;--sun:#ffc83d;--mist:#c9e6e2;
+--head:'Bricolage Grotesque',system-ui,sans-serif;--body:'Source Serif 4',Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--foam);color:var(--ink);font:18px/1.7 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+/* hero */
+header{position:relative;background:radial-gradient(120% 120% at 20% 0,#0b4a5a,var(--deep));color:#fff;padding:5rem 1.5rem 9rem;overflow:hidden;text-align:center}
+header h1{font:800 clamp(3rem,10vw,7rem)/.95 var(--head);margin:0;letter-spacing:-.03em}
+header h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.9,.2,1) both,bob 4s ease-in-out infinite}
+@keyframes rise{from{transform:translateY(70px) rotate(8deg);opacity:0}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+header p{font:500 1.15rem var(--head);color:var(--mist);margin:1.2rem 0 0;animation:fade 1s 1s both}
+@keyframes fade{from{opacity:0}}
+.waves{position:absolute;left:0;bottom:-1px;width:100%;height:110px}
+.waves use{animation:drift 14s linear infinite}
+.waves use:nth-child(1){animation-duration:9s;fill:rgba(234,247,244,.25)}
+.waves use:nth-child(2){animation-duration:13s;animation-direction:reverse;fill:rgba(234,247,244,.5)}
+.waves use:nth-child(3){animation-duration:18s;fill:var(--foam)}
+@keyframes drift{from{transform:translateX(-90px)}to{transform:translateX(85px)}}
+.bubbles i{position:absolute;bottom:-20px;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.35);animation:float linear infinite}
+@keyframes float{to{transform:translateY(-520px);opacity:0}}
+/* layout */
+main{max-width:1000px;margin:0 auto;padding:1rem 1.5rem 5rem}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;gap:1rem}
+.bar h2{font:800 1.8rem var(--head);margin:0}
+button{font:800 1rem var(--head);border:0;border-radius:99px;padding:.75rem 1.4rem;background:var(--deep);color:#fff;cursor:pointer;transition:transform .2s,background .2s}
+button:hover{background:var(--tide);transform:translateY(-2px)}
+button.sun{background:var(--sun);color:var(--deep)}
+.grid{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{display:block;text-decoration:none;background:#fff;border-radius:6px 40px 6px 40px;padding:1.6rem;border-left:6px solid var(--tide);position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.card:first-child{grid-column:1/-1;background:var(--deep);color:#fff;border-color:var(--sun)}
+.card:first-child h3{font-size:2.2rem}
+.card::after{content:"";position:absolute;inset:auto -10% -60% -10%;height:80%;background:var(--mist);border-radius:50%;opacity:.5;transform:translateY(40%);transition:transform .5s}
+.card:first-child::after{background:var(--tide)}
+.card:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 18px 30px -12px rgba(4,32,44,.35)}
+.card:hover::after{transform:translateY(0)}
+.card>*{position:relative;z-index:1}
+.card h3{font:800 1.4rem/1.15 var(--head);margin:.3rem 0 .6rem}
+.meta{font:500 .85rem var(--head);opacity:.7}
+.card p{margin:0;font-size:1rem}
+.empty{text-align:center;padding:4rem 1rem;font:500 1.2rem var(--head);color:var(--tide)}
+/* article */
+article{max-width:700px;margin:0 auto}
+article h1{font:800 clamp(2rem,6vw,3.4rem)/1.05 var(--head);margin:.5rem 0}
+article .body img{max-width:100%;height:auto;border-radius:10px}
+article .body>p:first-child::first-letter{font:800 4.2rem/.8 var(--head);float:left;margin:.3rem .5rem 0 0;color:var(--tide)}
+.progress{position:fixed;top:0;left:0;height:5px;background:var(--sun);width:0;z-index:9}
+.back{display:inline-block;margin-bottom:1rem;font:800 1rem var(--head);text-decoration:none;color:var(--tide)}
+/* modal */
+dialog{border:0;border-radius:24px;padding:2rem;max-width:440px;width:92%;background:var(--foam);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+dialog::backdrop{background:rgba(4,32,44,.7);backdrop-filter:blur(4px)}
+@keyframes pop{from{transform:scale(.8) translateY(30px);opacity:0}}
+dialog{max-width:620px}
+.tabs{display:flex;gap:.5rem;margin-bottom:.4rem}
+.tabs button{background:var(--mist);color:var(--deep);padding:.5rem 1rem}
+.tabs button.on{background:var(--deep);color:#fff}
+.tools{display:flex;gap:.4rem;margin-top:.8rem}
+.tools button{padding:.35rem .8rem;font-size:.95rem;background:var(--mist);color:var(--deep);border-radius:10px}
+#ed{min-height:180px;max-height:40vh;overflow:auto;padding:.8rem;border:2px solid var(--mist);border-radius:12px;background:#fff;margin-top:.4rem}
+#ed:focus{border-color:var(--tide);outline:0}
+#ed:empty::before{content:attr(data-ph);opacity:.5}
+header .staffbtn{position:absolute;top:1rem;right:1rem;z-index:2;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font:500 .9rem var(--head);padding:.45rem 1rem;border-radius:99px;border:1px solid rgba(255,255,255,.35);transition:background .2s}
+header .staffbtn:hover{background:var(--sun);color:var(--deep)}
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--deep);color:#fff;font:500 1rem var(--head);padding:.9rem 1.4rem;border-radius:16px;z-index:20;animation:pop .35s both;max-width:90%}
+.q{background:#fff;border-radius:6px 28px 6px 28px;border-left:6px solid var(--sun);padding:1.2rem 1.4rem;margin-bottom:1rem}
+.q summary{cursor:pointer;font:800 1.2rem var(--head)}
+.q .body{border-top:1px solid var(--mist);margin-top:.8rem;padding-top:.8rem}
+.q .body img{max-width:100%}
+.q .row button.no{background:#b3261e}
+dialog h2{font:800 1.6rem var(--head);margin:0 0 1rem}
+label{display:block;font:500 .9rem var(--head);margin:.8rem 0 .2rem}
+input{width:100%;padding:.7rem;border:2px solid var(--mist);border-radius:12px;font:1rem var(--body);background:#fff}
+input:focus{border-color:var(--tide);outline:0}
+.err{color:#b3261e;font:500 .95rem var(--head);min-height:1.4em;margin-top:.6rem}
+.row{display:flex;gap:.6rem;margin-top:.8rem}
+.fade{animation:fade .5s both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<header>
+  <div class="bubbles" id="bubbles"></div>
+  <a class="staffbtn" href="#/staff">Are you staff?</a>
+  <h1 id="title" aria-label="Tidal Waves">Tidal Waves</h1>
+  <p>The student newspaper of Legacy Magnet Academy</p>
+  <svg class="waves" viewBox="0 24 150 28" preserveAspectRatio="none" aria-hidden="true">
+    <defs><path id="w" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/></defs>
+    <g><use href="#w" x="48" y="0"/><use href="#w" x="48" y="3"/><use href="#w" x="48" y="6"/></g>
+  </svg>
+</header>
+<main id="app"></main>
+
+<dialog id="dlg">
+  <h2 id="dh">Submit an article for review</h2>
+  <p id="dp" style="margin:0 0 .6rem;font-size:1rem">Staff will read it before it goes on the site. You can have one article waiting at a time.</p>
+  <div class="tabs"><button type="button" id="t-doc" class="on">Google Doc</button><button type="button" id="t-write">Write here</button></div>
+  <div id="p-doc"><label for="f-link">Google Docs link (sharing: Anyone with the link can view)</label><input id="f-link" placeholder="https://docs.google.com/document/d/..."></div>
+  <div id="p-write" hidden>
+    <div class="tools"><button type="button" data-c="bold"><b>B</b></button><button type="button" data-c="italic"><i>I</i></button><button type="button" data-c="h2">Heading</button><button type="button" data-c="link">Link</button></div>
+    <div id="ed" contenteditable="true" role="textbox" aria-label="Article text" data-ph="Write your article here…"></div>
+  </div>
+  <label for="f-title">Title (blank = use the doc name; required when writing here)</label><input id="f-title">
+  <label for="f-author">Your name</label><input id="f-author">
+  <div class="err" id="err" role="alert"></div>
+  <div class="row"><button class="sun" id="go">Submit for review</button><button id="x" type="button">Cancel</button></div>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s), app=$('#app'), dlg=$('#dlg');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=d=>new Date(d).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'});
+// one orchestrated moment: letters rise in a wave
+$('#title').innerHTML=[...'Tidal Waves'].map((c,i)=>c===' '?' ':`<span style="animation-delay:${i*70}ms,${i*70+900}ms">${c}</span>`).join('');
+$('#bubbles').innerHTML=Array.from({length:14},()=>`<i style="left:${Math.random()*100}%;animation-duration:${6+Math.random()*8}s;animation-delay:${Math.random()*6}s"></i>`).join('');
+
+let staffPw=sessionStorage.getItem('twpw')||'', staffMode=false, mode='doc';
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),5000)};
+const sh=()=>({'x-password':staffPw});
+const signOut=()=>{staffPw='';sessionStorage.removeItem('twpw')};
+
+function openDlg(isStaff){
+  staffMode=isStaff; $('#err').textContent='';
+  $('#dh').textContent=isStaff?'Publish an article':'Submit an article for review';
+  $('#dp').hidden=isStaff; $('#go').textContent=isStaff?'Publish':'Submit for review';
+  dlg.showModal();
+}
+async function home(){
+  app.innerHTML='<div class="empty">Loading the latest…</div>';
+  const list=await (await fetch('/api/articles')).json();
+  app.innerHTML=`<div class="bar"><h2>Latest stories</h2><button class="sun" id="new">Write for us</button></div>`+
+  (list.length?`<div class="grid">${list.map((a,i)=>`<a class="card fade" style="animation-delay:${i*80}ms" href="#/a/${a.id}"><div class="meta">${esc(a.author)} · ${fmt(a.date)}</div><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}…</p></a>`).join('')}</div>`
+  :'<div class="empty">No stories yet. Be the first: click “Write for us”.</div>');
+  $('#new').onclick=()=>openDlg(false);
+}
+async function read(id){
+  app.innerHTML='<div class="empty">Loading…</div>';
+  const r=await fetch('/api/articles/'+id);
+  if(!r.ok){app.innerHTML='<div class="empty">Story not found. <a href="#/">Back home</a></div>';return}
+  const a=await r.json();
+  app.innerHTML=`<article class="fade"><a class="back" href="#/">← All stories</a><div class="meta">${esc(a.author)} · ${fmt(a.date)}</div><h1>${esc(a.title)}</h1><div class="body">${a.content}</div>${staffPw?'<p><button id="del" style="background:none;color:#b3261e;padding:0">Remove story</button></p>':''}</article>`;
+  if(staffPw)$('#del').onclick=async()=>{
+    if(!confirm('Remove this story?'))return;
+    const d=await fetch('/api/articles/'+id,{method:'DELETE',headers:sh()});
+    d.ok?location.hash='#/':toast((await d.json()).error);
+  };
+}
+async function staffPage(){
+  if(!staffPw){
+    app.innerHTML=`<article class="fade"><a class="back" href="#/">← Back to stories</a><h1>Staff sign-in</h1><label for="sp">Staff password</label><input id="sp" type="password"><div class="err" id="se" role="alert"></div><div class="row"><button class="sun" id="si">Sign in</button></div></article>`;
+    const go=async()=>{const pw=$('#sp').value;
+      const r=await fetch('/api/staff/check',{method:'POST',headers:{'x-password':pw}});
+      if(r.ok){staffPw=pw;sessionStorage.setItem('twpw',pw);staffPage()}else $('#se').textContent='Wrong password.'};
+    $('#si').onclick=go; $('#sp').onkeydown=e=>{if(e.key==='Enter')go()}; return;
+  }
+  const r=await fetch('/api/staff/submissions',{headers:sh()});
+  if(r.status===401){signOut();return staffPage()}
+  const list=await r.json();
+  app.innerHTML=`<div class="bar"><h2>Staff desk</h2><div class="row" style="margin:0"><button class="sun" id="pub">Publish an article</button><button id="out">Sign out</button></div></div>
+  <h3 style="font:800 1.3rem var(--head)">Waiting for review (${list.length})</h3>`+
+  (list.length?list.map(s=>`<details class="q fade"><summary>${esc(s.title)} <span class="meta">by ${esc(s.author)} · ${fmt(s.date)}</span></summary>
+    <div class="body">${s.content}</div>
+    <div class="row"><button class="sun" data-ok="${s.id}">Approve and publish</button><button class="no" data-no="${s.id}">Reject</button></div></details>`).join('')
+  :'<div class="empty">Nothing to review. All caught up.</div>');
+  $('#pub').onclick=()=>openDlg(true);
+  $('#out').onclick=()=>{signOut();location.hash='#/'};
+  app.onclick=async e=>{
+    const ok=e.target.dataset.ok, no=e.target.dataset.no; if(!ok&&!no)return;
+    if(no&&!confirm('Reject and delete this submission?'))return;
+    const d=await fetch(ok?`/api/staff/submissions/${ok}/approve`:`/api/staff/submissions/${no}`,{method:ok?'POST':'DELETE',headers:sh()});
+    if(d.ok){toast(ok?'Published.':'Rejected.');staffPage()}else toast((await d.json()).error);
+  };
+}
+function route(){window.scrollTo(0,0);app.onclick=null;
+  if(location.hash==='#/staff')return staffPage();
+  const m=/^#\/a\/(\w+)/.exec(location.hash);m?read(m[1]):home()}
+addEventListener('hashchange',route);route();
+addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'});
+$('#x').onclick=()=>dlg.close();
+const setMode=m=>{mode=m;$('#p-doc').hidden=m!=='doc';$('#p-write').hidden=m!=='write';$('#t-doc').classList.toggle('on',m==='doc');$('#t-write').classList.toggle('on',m==='write')};
+$('#t-doc').onclick=()=>setMode('doc');$('#t-write').onclick=()=>setMode('write');
+document.querySelectorAll('.tools button').forEach(t=>{
+  t.onmousedown=e=>e.preventDefault();
+  t.onclick=()=>{const c=t.dataset.c;
+    if(c==='h2')document.execCommand('formatBlock',false,'h2');
+    else if(c==='link'){const u=prompt('Link address (https://...)');if(u)document.execCommand('createLink',false,u)}
+    else document.execCommand(c)}});
+$('#ed').addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
+$('#go').onclick=async()=>{
+  const b=$('#go'), label=b.textContent; $('#err').textContent='';
+  const body={title:$('#f-title').value,author:$('#f-author').value};
+  if(mode==='write'){ if(!$('#ed').innerText.trim()){$('#err').textContent='Write something first.';return} body.html=$('#ed').innerHTML }
+  else body.link=$('#f-link').value;
+  b.disabled=true; b.textContent='Sending…';
+  const r=await fetch(staffMode?'/api/articles':'/api/submissions',{method:'POST',headers:{'Content-Type':'application/json',...(staffMode?sh():{})},body:JSON.stringify(body)});
+  const d=await r.json(); b.disabled=false; b.textContent=label;
+  if(!r.ok){$('#err').textContent=d.error;return}
+  dlg.close(); $('#f-link').value=$('#f-title').value=''; $('#ed').innerHTML='';
+  if(staffMode)location.hash='#/a/'+d.id; else toast('Thanks! Your article is waiting for staff review.');
+};
+</script>
+</body>
+</html>
