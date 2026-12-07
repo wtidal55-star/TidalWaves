@@ -61,6 +61,8 @@ article .body img{max-width:100%;height:auto;border-radius:10px}
 article .body>p:first-child::first-letter{font:800 4.2rem/.8 var(--head);float:left;margin:.3rem .5rem 0 0;color:var(--tide)}
 .progress{position:fixed;top:0;left:0;height:5px;background:var(--sun);width:0;z-index:9}
 .back{display:inline-block;margin-bottom:1rem;font:800 1rem var(--head);text-decoration:none;color:var(--tide)}
+.homeback{display:inline-flex;align-items:center;margin:0 0 1rem;padding:.65rem 1rem;border-radius:12px;background:var(--mist);color:var(--deep);font:800 1rem var(--head);text-decoration:none;transition:background .2s}
+.homeback:hover{background:var(--sun)}
 /* modal */
 dialog{border:0;border-radius:24px;padding:2rem;max-width:440px;width:92%;background:var(--foam);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
 dialog::backdrop{background:rgba(4,32,44,.7);backdrop-filter:blur(4px)}
@@ -181,7 +183,7 @@ async function staffPage(){
   if(r.status===401){signOut();return staffPage()}
   if(!r.ok){toast((await r.json()).error);location.hash='#/';return}
   const list=await r.json();
-  app.innerHTML=`<div class="bar"><h2>Staff desk</h2><div class="row" style="margin:0"><button class="sun" id="pub">Publish an article</button><button id="out">Sign out</button></div></div>
+  app.innerHTML=`<a class="homeback" href="#/">← Go back to home page</a><div class="bar"><h2>Staff desk</h2><div class="row" style="margin:0"><button class="sun" id="pub">Publish an article</button><button id="out">Sign out</button></div></div>
   <h3 style="font:800 1.3rem var(--head)">Waiting for review (${list.length})</h3>`+
   (list.length?list.map(s=>`<details class="q fade"><summary>${esc(s.title)} <span class="meta">by ${esc(s.author)} · ${fmt(s.date)}</span></summary>
     <div class="body">${s.content}</div>
