@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">TidalWaves — LMA school paper icon</title>
+  <desc id="desc">A bold white letter T on a deep navy rounded square, with a small electric-blue and turquoise wave curling across its lower right.</desc>
+  <defs>
+    <linearGradient id="wave" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#13C9E8"/>
+      <stop offset="1" stop-color="#3478FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#071B36"/>
+  <path d="M118 139h276v62H292v178h-72V201H118z" fill="#F5FAFF"/>
+  <path d="M269 327c32-4 55-19 70-45 10-17 16-36 18-58 23 22 37 49 38 79 1 25-8 48-27 65-24 21-58 27-99 18 16-10 25-22 28-36-10-9-19-17-28-23z" fill="url(#wave)"/>
+  <path d="M289 363c28 9 54 5 74-10 12-9 22-21 29-37-1 25-11 46-29 62-22 19-51 26-87 18 6-9 10-20 13-33z" fill="#13C9E8" opacity=".95"/>
+</svg>
