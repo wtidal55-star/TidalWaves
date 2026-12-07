@@ -1,0 +1,18 @@
+{
+  "name": "TidalWaves — LMA School Paper",
+  "short_name": "TidalWaves",
+  "description": "The student newspaper of Legacy Magnet Academy",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#071B36",
+  "theme_color": "#071B36",
+  "icons": [
+    {
+      "src": "/tidalwaves-lma-pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
